@@ -3,104 +3,196 @@
 <head>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:sans-serif;background:#0D1117;color:#E6EDF3;font-size:13px;}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:#161B22;
+body{font-family:'Segoe UI',sans-serif;background:#0D1117;color:#E6EDF3;font-size:13px;}
+
+/* ── Sidebar ── */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:230px;background:#161B22;
          border-right:1px solid #30363D;padding:16px;overflow-y:auto;z-index:100;}
-.sb-title{font-size:13px;font-weight:600;color:#E6EDF3;padding-bottom:12px;
-          border-bottom:1px solid #30363D;margin-bottom:12px;}
+.sb-logo{font-size:10px;font-family:monospace;color:#7D8590;text-transform:uppercase;
+         letter-spacing:0.1em;margin-bottom:4px;}
+.sb-title{font-size:14px;font-weight:700;color:#E6EDF3;padding-bottom:12px;
+          border-bottom:1px solid #30363D;margin-bottom:4px;}
 .sb-section{font-size:9px;text-transform:uppercase;letter-spacing:0.1em;
-            color:#7D8590;margin:14px 0 6px 0;}
-.sb-select{width:100%;background:#1C2333;border:1px solid #30363D;color:#E6EDF3;
-           border-radius:5px;padding:5px 8px;font-size:11px;margin-bottom:6px;}
-.sb-tag-wrap{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
-.sb-tag{background:rgba(47,129,247,0.2);color:#79C0FF;border:1px solid rgba(47,129,247,0.3);
-        border-radius:3px;padding:2px 7px;font-size:10px;font-family:monospace;}
-.sb-tag.green{background:rgba(29,158,117,0.2);color:#56d364;border-color:rgba(29,158,117,0.3);}
+            color:#7D8590;margin:14px 0 5px 0;}
+.sb-hint{font-size:9px;color:#3D4450;margin-bottom:6px;}
+
+/* Filtre hiérarchique */
+.filter-group{background:#0D1117;border:1px solid #21262D;border-radius:6px;
+              padding:8px;margin-bottom:8px;}
+.filter-group-label{font-size:9px;text-transform:uppercase;letter-spacing:0.08em;
+                    color:#7D8590;margin-bottom:6px;display:flex;align-items:center;gap:4px;}
+.filter-chips{display:flex;flex-wrap:wrap;gap:4px;}
+.chip{padding:3px 8px;border-radius:4px;font-size:10px;font-family:monospace;cursor:pointer;
+      border:1px solid #30363D;background:#161B22;color:#7D8590;transition:all 0.15s;}
+.chip:hover{border-color:#7D8590;color:#E6EDF3;}
+.chip.active{background:rgba(47,129,247,0.15);color:#79C0FF;border-color:#2F81F7;}
+.chip.msn-chip{font-size:10px;}
+.chip.msn-selected{color:#E6EDF3;border-color:#534AB7;}
+
+/* MSN sélectionnés avec couleur */
+.msn-selected-list{margin-top:8px;}
+.msn-badge{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:4px;
+           margin-bottom:3px;font-size:10px;font-family:monospace;}
+.msn-color-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.msn-remove{margin-left:auto;color:#7D8590;cursor:pointer;font-size:12px;}
+
 .date-row{display:flex;gap:4px;align-items:center;font-size:10px;color:#7D8590;margin-bottom:4px;}
 .date-input{flex:1;background:#1C2333;border:1px solid #30363D;color:#E6EDF3;
             border-radius:4px;padding:4px 6px;font-size:10px;}
 .btn-reset{width:100%;background:#21262D;border:1px solid #30363D;color:#7D8590;
-           border-radius:5px;padding:5px;font-size:10px;cursor:pointer;margin-top:12px;}
-.main{margin-left:220px;padding:16px 24px;}
+           border-radius:5px;padding:6px;font-size:10px;cursor:pointer;margin-top:12px;}
+
+/* ── Main ── */
+.main{margin-left:230px;padding:20px 28px;}
+.page-header{margin-bottom:18px;}
+.page-header-sub{font-size:9px;font-family:monospace;color:#7D8590;
+                 text-transform:uppercase;letter-spacing:0.12em;}
+.page-header-title{font-size:20px;font-weight:700;color:#E6EDF3;margin-top:3px;}
+
+/* MSN active bar */
+.msn-active-bar{display:flex;align-items:center;gap:8px;margin-bottom:18px;
+                background:#161B22;border:1px solid #30363D;border-radius:8px;
+                padding:8px 14px;flex-wrap:wrap;}
+.msn-bar-label{font-size:9px;color:#7D8590;text-transform:uppercase;
+               letter-spacing:0.08em;flex-shrink:0;}
+.msn-bar-pills{display:flex;gap:6px;flex-wrap:wrap;}
+.msn-bar-pill{padding:3px 10px;border-radius:12px;font-size:10px;font-family:monospace;
+              font-weight:600;border:1px solid;}
+
+/* Nav */
 .nav{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
 .nav-btn{padding:5px 14px;border-radius:6px;font-size:11px;cursor:pointer;
          border:1px solid #30363D;background:#1C2333;color:#7D8590;}
 .nav-btn.active{background:#2F81F7;color:#fff;border-color:#2F81F7;}
-.msn-selector{display:flex;align-items:center;gap:8px;margin-bottom:20px;
-              background:#161B22;border:1px solid #30363D;border-radius:8px;padding:10px 14px;flex-wrap:wrap;}
-.msn-label{font-size:10px;color:#7D8590;text-transform:uppercase;letter-spacing:0.08em;flex-shrink:0;}
-.msn-pills{display:flex;gap:6px;flex-wrap:wrap;flex:1;}
-.msn-pill{padding:4px 12px;border-radius:20px;font-size:11px;font-family:monospace;
-          cursor:pointer;border:1px solid #30363D;background:#1C2333;color:#7D8590;}
-.msn-pill.a{background:rgba(47,129,247,0.2);color:#79C0FF;border-color:#2F81F7;}
-.msn-pill.b{background:rgba(29,158,117,0.2);color:#56d364;border-color:#1D9E75;}
-.msn-nav{display:flex;gap:4px;}
-.msn-nav-btn{background:#1C2333;border:1px solid #30363D;color:#7D8590;
-             border-radius:4px;padding:4px 10px;font-size:11px;cursor:pointer;}
+
+/* Section title */
 .section-title{font-family:monospace;font-size:9px;text-transform:uppercase;
                letter-spacing:0.1em;color:#7D8590;margin-bottom:12px;
                padding-bottom:6px;border-bottom:1px solid #30363D;}
-.kpi-metric-title{font-size:11px;color:#C0C8D8;margin-bottom:8px;font-weight:500;}
-.chart-wrap{background:#161B22;border:1px solid #30363D;border-radius:8px;padding:14px;margin-bottom:16px;}
-.bar-h-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
-.bar-h-lbl{width:90px;font-size:10px;color:#7D8590;text-align:right;flex-shrink:0;}
-.bar-h-track{flex:1;display:flex;flex-direction:column;gap:3px;}
-.bar-h-line{height:14px;display:flex;}
-.bar-seg{height:100%;display:flex;align-items:center;padding-left:4px;font-size:9px;font-weight:500;overflow:hidden;}
-.bar-h-val{font-size:10px;color:#7D8590;width:80px;text-align:right;flex-shrink:0;}
-.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+
+/* KPI Cards grid — adaptatif 1 à 5 MSNs */
+.kpi-row{display:grid;gap:10px;margin-bottom:20px;}
+.kpi-card{background:#161B22;border:1px solid #30363D;border-radius:8px;
+          padding:14px;border-top-width:3px;border-top-style:solid;}
+.kpi-msn{font-family:monospace;font-size:10px;margin-bottom:6px;font-weight:600;}
+.kpi-label{font-size:10px;color:#7D8590;margin-bottom:3px;}
+.kpi-val{font-size:22px;font-weight:500;color:#E6EDF3;}
+.kpi-sub{font-size:10px;color:#7D8590;margin-top:2px;}
+.kpi-burn-bar{width:100%;height:5px;background:#21262D;border-radius:3px;
+              overflow:hidden;margin-top:8px;}
+.kpi-burn-fill{height:100%;border-radius:3px;}
+.kpi-burn-lbl{display:flex;justify-content:space-between;font-size:9px;
+              color:#7D8590;margin-top:3px;}
+
+/* Bar chart groupé */
+.chart-wrap{background:#161B22;border:1px solid #30363D;border-radius:8px;
+            padding:14px;margin-bottom:16px;}
+.bar-group-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;}
+.bar-group-lbl{width:90px;font-size:10px;color:#7D8590;text-align:right;
+               flex-shrink:0;padding-top:2px;}
+.bar-group-bars{flex:1;display:flex;flex-direction:column;gap:3px;}
+.bar-line{height:16px;border-radius:3px;display:flex;align-items:center;
+          padding-left:6px;font-size:9px;font-weight:500;min-width:2px;}
+.bar-group-val{font-size:10px;color:#7D8590;width:60px;text-align:right;
+               flex-shrink:0;padding-top:2px;}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:10px;
+        border-top:1px solid #21262D;}
 .leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:#7D8590;}
-.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+.leg-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+
 .page{display:none;}
 .page.active{display:block;}
 </style>
 </head>
 <body>
 
+<!-- ── SIDEBAR ── -->
 <div class="sidebar">
-  <div class="sb-title">⚙ Filtres</div>
-  <div class="sb-section">Standard</div>
-  <select class="sb-select"><option selected>STD-A</option><option>STD-B</option><option>STD-C</option></select>
-  <div class="sb-tag-wrap"><span class="sb-tag">STD-A</span></div>
-  <div class="sb-section">Version</div>
-  <select class="sb-select"><option selected>Toutes</option><option>V1</option><option>V2</option></select>
-  <div class="sb-tag-wrap"><span class="sb-tag">V1</span><span class="sb-tag">V2</span></div>
-  <div class="sb-section">Avion A <span style="color:#79C0FF;">●</span></div>
-  <select class="sb-select" style="border-color:#2F81F7;"><option>700</option><option>701</option><option>702</option></select>
-  <div class="sb-tag-wrap"><span class="sb-tag">MSN 700</span></div>
-  <div class="sb-section">Avion B <span style="color:#56d364;">●</span></div>
-  <select class="sb-select" style="border-color:#1D9E75;"><option>700</option><option selected>701</option><option>702</option></select>
-  <div class="sb-tag-wrap"><span class="sb-tag green">MSN 701</span></div>
-  <div class="sb-section">Période Inflow</div>
+  <div class="sb-logo">Airbus OLMEM4</div>
+  <div class="sb-title">Dashboard REC</div>
+
+  <!-- Standard -->
+  <div class="sb-section">1. Standard</div>
+  <div class="filter-group">
+    <div class="filter-group-label">Standard sélectionné</div>
+    <div class="filter-chips">
+      <div class="chip active">STD-A</div>
+      <div class="chip">STD-B</div>
+      <div class="chip">STD-C</div>
+    </div>
+  </div>
+
+  <!-- Version — filtré par Standard -->
+  <div class="sb-section">2. Version <span style="color:#3D4450;font-size:8px;">(filtré par STD-A)</span></div>
+  <div class="filter-group">
+    <div class="filter-chips">
+      <div class="chip active">V1</div>
+      <div class="chip active">V2</div>
+      <div class="chip" style="opacity:0.4;">V3</div>
+    </div>
+  </div>
+
+  <!-- MSN — filtré par Version -->
+  <div class="sb-section">3. MSN <span style="color:#3D4450;font-size:8px;">(max 5)</span></div>
+  <div class="sb-hint">Cliquer pour sélectionner jusqu'à 5 MSNs</div>
+  <div class="filter-group">
+    <div class="filter-chips">
+      <div class="chip msn-chip msn-selected" style="background:rgba(47,129,247,0.15);border-color:#2F81F7;color:#79C0FF;">700</div>
+      <div class="chip msn-chip msn-selected" style="background:rgba(29,158,117,0.15);border-color:#1D9E75;color:#56d364;">701</div>
+      <div class="chip msn-chip msn-selected" style="background:rgba(186,117,23,0.15);border-color:#BA7517;color:#F59E0B;">702</div>
+      <div class="chip msn-chip">703</div>
+      <div class="chip msn-chip">710</div>
+      <div class="chip msn-chip">711</div>
+      <div class="chip msn-chip">712</div>
+    </div>
+    <!-- MSNs sélectionnés -->
+    <div class="msn-selected-list" style="margin-top:10px;border-top:1px solid #21262D;padding-top:8px;">
+      <div class="msn-badge" style="background:rgba(47,129,247,0.08);">
+        <div class="msn-color-dot" style="background:#2F81F7;"></div>
+        <span style="color:#79C0FF;">MSN 700</span><span style="color:#3D4450;margin-left:4px;">V1</span>
+        <span class="msn-remove">✕</span>
+      </div>
+      <div class="msn-badge" style="background:rgba(29,158,117,0.08);">
+        <div class="msn-color-dot" style="background:#1D9E75;"></div>
+        <span style="color:#56d364;">MSN 701</span><span style="color:#3D4450;margin-left:4px;">V1</span>
+        <span class="msn-remove">✕</span>
+      </div>
+      <div class="msn-badge" style="background:rgba(186,117,23,0.08);">
+        <div class="msn-color-dot" style="background:#BA7517;"></div>
+        <span style="color:#F59E0B;">MSN 702</span><span style="color:#3D4450;margin-left:4px;">V2</span>
+        <span class="msn-remove">✕</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Période -->
+  <div class="sb-section">Période (Inflow Creation)</div>
   <div class="date-row"><span>Du</span><input type="date" class="date-input" value="2024-01-01"></div>
   <div class="date-row"><span>Au</span><input type="date" class="date-input" value="2025-12-31"></div>
+
   <button class="btn-reset">↺ Reset filtres</button>
 </div>
 
+<!-- ── MAIN ── -->
 <div class="main">
-  <div style="margin-bottom:16px;">
-    <div style="font-size:10px;font-family:monospace;color:#7D8590;text-transform:uppercase;letter-spacing:0.1em;">Rework Electric Center — OLMEM4</div>
-    <div style="font-size:18px;font-weight:700;color:#E6EDF3;margin-top:4px;">Dashboard REC — Multi MSN</div>
+
+  <div class="page-header">
+    <div class="page-header-sub">Rework Electric Center — OLMEM4</div>
+    <div class="page-header-title">Dashboard REC</div>
   </div>
 
-  <!-- MSN Selector bar -->
-  <div class="msn-selector">
-    <div class="msn-label">MSNs :</div>
-    <div class="msn-pills">
-      <div class="msn-pill a">MSN 700</div>
-      <div class="msn-pill b">MSN 701</div>
-      <div class="msn-pill">MSN 702</div>
-      <div class="msn-pill">MSN 703</div>
-      <div class="msn-pill">MSN 710</div>
-      <div class="msn-pill">MSN 711</div>
+  <!-- MSN active bar -->
+  <div class="msn-active-bar">
+    <div class="msn-bar-label">Analyse :</div>
+    <div class="msn-bar-pills">
+      <div class="msn-bar-pill" style="background:rgba(47,129,247,0.15);color:#79C0FF;border-color:#2F81F7;">MSN 700</div>
+      <div class="msn-bar-pill" style="background:rgba(29,158,117,0.15);color:#56d364;border-color:#1D9E75;">MSN 701</div>
+      <div class="msn-bar-pill" style="background:rgba(186,117,23,0.15);color:#F59E0B;border-color:#BA7517;">MSN 702</div>
     </div>
-    <div class="msn-nav">
-      <button class="msn-nav-btn">◀</button>
-      <button class="msn-nav-btn">▶</button>
-    </div>
+    <div style="margin-left:auto;font-size:9px;color:#3D4450;">STD-A · V1, V2 · Jan 2024 – Déc 2025</div>
   </div>
 
-  <!-- Nav pages -->
+  <!-- Nav -->
   <div class="nav">
     <div class="nav-btn active" onclick="showPage('general',this)">Vue générale</div>
     <div class="nav-btn" onclick="showPage('section',this)">Par section</div>
@@ -111,142 +203,111 @@ body{font-family:sans-serif;background:#0D1117;color:#E6EDF3;font-size:13px;}
 
   <!-- ══ VUE GENERALE ══ -->
   <div class="page active" id="page-general">
-    <div class="section-title">KPIs principaux — MSN 700 vs MSN 701</div>
+    <div class="section-title">KPI par MSN</div>
 
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;">
-      <div style="background:#161B22;border:1px solid #30363D;border-radius:8px;padding:12px;">
-        <div class="kpi-metric-title">Total RNs</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-size:9px;font-family:monospace;color:#79C0FF;">MSN 700</span>
-          <span style="font-size:20px;font-weight:500;">1 247</span>
-        </div>
-        <div style="height:1px;background:#21262D;margin-bottom:6px;"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:9px;font-family:monospace;color:#56d364;">MSN 701</span>
-          <span style="font-size:20px;font-weight:500;">1 089</span>
-        </div>
-      </div>
-      <div style="background:#161B22;border:1px solid #30363D;border-radius:8px;padding:12px;">
-        <div class="kpi-metric-title">Heures totales</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-size:9px;font-family:monospace;color:#79C0FF;">MSN 700</span>
-          <span style="font-size:20px;font-weight:500;">3 420h</span>
-        </div>
-        <div style="height:1px;background:#21262D;margin-bottom:6px;"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:9px;font-family:monospace;color:#56d364;">MSN 701</span>
-          <span style="font-size:20px;font-weight:500;">2 980h</span>
-        </div>
-      </div>
-      <div style="background:#161B22;border:1px solid #30363D;border-radius:8px;padding:12px;">
-        <div class="kpi-metric-title">Moy. hors WR</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-size:9px;font-family:monospace;color:#79C0FF;">MSN 700</span>
-          <span style="font-size:20px;font-weight:500;">2.7h</span>
-        </div>
-        <div style="height:1px;background:#21262D;margin-bottom:6px;"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:9px;font-family:monospace;color:#56d364;">MSN 701</span>
-          <span style="font-size:20px;font-weight:500;">2.4h</span>
-        </div>
-      </div>
-      <div style="background:#161B22;border:1px solid #30363D;border-radius:8px;padding:12px;">
-        <div class="kpi-metric-title">% Handover</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-size:9px;font-family:monospace;color:#79C0FF;">MSN 700</span>
-          <span style="font-size:20px;font-weight:500;">14%</span>
-        </div>
-        <div style="height:1px;background:#21262D;margin-bottom:6px;"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:9px;font-family:monospace;color:#56d364;">MSN 701</span>
-          <span style="font-size:20px;font-weight:500;">11%</span>
-        </div>
-      </div>
-    </div>
+    <!-- 3 KPI cards, une par MSN -->
+    <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
 
-    <div class="section-title">Burned vs Not Burned</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
-      <div style="background:#161B22;border:1px solid #30363D;border-radius:8px;padding:12px;border-top:2px solid #2F81F7;">
-        <div style="font-family:monospace;font-size:10px;color:#79C0FF;margin-bottom:10px;">MSN 700</div>
-        <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:8px;">
-          <div style="width:68%;background:#1D9E75;"></div>
-          <div style="width:32%;background:#DC2626;"></div>
+      <div class="kpi-card" style="border-top-color:#2F81F7;">
+        <div class="kpi-msn" style="color:#79C0FF;">MSN 700 <span style="font-weight:400;color:#3D4450;">· V1 · STD-A</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <div><div class="kpi-label">RNs</div><div class="kpi-val" style="font-size:20px;">1 247</div></div>
+          <div><div class="kpi-label">Heures</div><div class="kpi-val" style="font-size:20px;">3 420h</div></div>
+          <div><div class="kpi-label">Moy. hors WR</div><div class="kpi-val" style="font-size:20px;">2.7h</div></div>
+          <div><div class="kpi-label">% Handover</div><div class="kpi-val" style="font-size:20px;">14%</div></div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:10px;">
-          <span style="color:#1D9E75;">Burned 68% — 848 RNs</span>
-          <span style="color:#DC2626;">Not burned 32% — 399 RNs</span>
-        </div>
+        <div class="kpi-burn-bar"><div class="kpi-burn-fill" style="width:68%;background:#1D9E75;"></div></div>
+        <div class="kpi-burn-lbl"><span style="color:#1D9E75;">Burned 68%</span><span style="color:#DC2626;">Not burned 32%</span></div>
       </div>
-      <div style="background:#161B22;border:1px solid #30363D;border-radius:8px;padding:12px;border-top:2px solid #1D9E75;">
-        <div style="font-family:monospace;font-size:10px;color:#56d364;margin-bottom:10px;">MSN 701</div>
-        <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:8px;">
-          <div style="width:54%;background:#1D9E75;"></div>
-          <div style="width:46%;background:#DC2626;"></div>
+
+      <div class="kpi-card" style="border-top-color:#1D9E75;">
+        <div class="kpi-msn" style="color:#56d364;">MSN 701 <span style="font-weight:400;color:#3D4450;">· V1 · STD-A</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <div><div class="kpi-label">RNs</div><div class="kpi-val" style="font-size:20px;">1 089</div></div>
+          <div><div class="kpi-label">Heures</div><div class="kpi-val" style="font-size:20px;">2 980h</div></div>
+          <div><div class="kpi-label">Moy. hors WR</div><div class="kpi-val" style="font-size:20px;">2.4h</div></div>
+          <div><div class="kpi-label">% Handover</div><div class="kpi-val" style="font-size:20px;">11%</div></div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:10px;">
-          <span style="color:#1D9E75;">Burned 54% — 588 RNs</span>
-          <span style="color:#DC2626;">Not burned 46% — 501 RNs</span>
+        <div class="kpi-burn-bar"><div class="kpi-burn-fill" style="width:54%;background:#1D9E75;"></div></div>
+        <div class="kpi-burn-lbl"><span style="color:#1D9E75;">Burned 54%</span><span style="color:#DC2626;">Not burned 46%</span></div>
+      </div>
+
+      <div class="kpi-card" style="border-top-color:#BA7517;">
+        <div class="kpi-msn" style="color:#F59E0B;">MSN 702 <span style="font-weight:400;color:#3D4450;">· V2 · STD-A</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <div><div class="kpi-label">RNs</div><div class="kpi-val" style="font-size:20px;">980</div></div>
+          <div><div class="kpi-label">Heures</div><div class="kpi-val" style="font-size:20px;">2 610h</div></div>
+          <div><div class="kpi-label">Moy. hors WR</div><div class="kpi-val" style="font-size:20px;">2.2h</div></div>
+          <div><div class="kpi-label">% Handover</div><div class="kpi-val" style="font-size:20px;">9%</div></div>
         </div>
+        <div class="kpi-burn-bar"><div class="kpi-burn-fill" style="width:45%;background:#1D9E75;"></div></div>
+        <div class="kpi-burn-lbl"><span style="color:#1D9E75;">Burned 45%</span><span style="color:#DC2626;">Not burned 55%</span></div>
       </div>
     </div>
   </div>
 
   <!-- ══ PAR SECTION ══ -->
   <div class="page" id="page-section">
-    <div class="section-title">Heures par section — MSN 700 vs MSN 701</div>
+    <div class="section-title">Heures par section</div>
     <div class="chart-wrap">
-      <div style="font-size:10px;color:#7D8590;margin-bottom:12px;">Deux barres par section — une par MSN</div>
-      <div class="bar-h-row">
-        <div class="bar-h-lbl">Section 21</div>
-        <div class="bar-h-track">
-          <div class="bar-h-line"><div class="bar-seg" style="width:55%;background:#2F81F733;color:#79C0FF;border-radius:3px;">MSN 700 — 820h</div></div>
-          <div class="bar-h-line"><div class="bar-seg" style="width:44%;background:#1D9E7533;color:#56d364;border-radius:3px;">MSN 701 — 650h</div></div>
+      <div class="bar-group-row">
+        <div class="bar-group-lbl">Section 21</div>
+        <div class="bar-group-bars">
+          <div class="bar-line" style="width:55%;background:#2F81F722;color:#79C0FF;">MSN 700 — 820h</div>
+          <div class="bar-line" style="width:44%;background:#1D9E7522;color:#56d364;">MSN 701 — 650h</div>
+          <div class="bar-line" style="width:35%;background:#BA751722;color:#F59E0B;">MSN 702 — 520h</div>
         </div>
-        <div class="bar-h-val">820 / 650h</div>
+        <div class="bar-group-val">820/650/520h</div>
       </div>
-      <div class="bar-h-row">
-        <div class="bar-h-lbl">Section 23</div>
-        <div class="bar-h-track">
-          <div class="bar-h-line"><div class="bar-seg" style="width:48%;background:#2F81F733;color:#79C0FF;border-radius:3px;">MSN 700 — 710h</div></div>
-          <div class="bar-h-line"><div class="bar-seg" style="width:52%;background:#1D9E7533;color:#56d364;border-radius:3px;">MSN 701 — 780h</div></div>
+      <div class="bar-group-row">
+        <div class="bar-group-lbl">Section 23</div>
+        <div class="bar-group-bars">
+          <div class="bar-line" style="width:48%;background:#2F81F722;color:#79C0FF;">MSN 700 — 710h</div>
+          <div class="bar-line" style="width:52%;background:#1D9E7522;color:#56d364;">MSN 701 — 780h</div>
+          <div class="bar-line" style="width:40%;background:#BA751722;color:#F59E0B;">MSN 702 — 590h</div>
         </div>
-        <div class="bar-h-val">710 / 780h</div>
+        <div class="bar-group-val">710/780/590h</div>
       </div>
-      <div class="bar-h-row">
-        <div class="bar-h-lbl">Section 13/14</div>
-        <div class="bar-h-track">
-          <div class="bar-h-line"><div class="bar-seg" style="width:62%;background:#2F81F733;color:#79C0FF;border-radius:3px;">MSN 700 — 920h</div></div>
-          <div class="bar-h-line"><div class="bar-seg" style="width:40%;background:#1D9E7533;color:#56d364;border-radius:3px;">MSN 701 — 590h</div></div>
+      <div class="bar-group-row">
+        <div class="bar-group-lbl">Section 13/14</div>
+        <div class="bar-group-bars">
+          <div class="bar-line" style="width:62%;background:#2F81F722;color:#79C0FF;">MSN 700 — 920h</div>
+          <div class="bar-line" style="width:40%;background:#1D9E7522;color:#56d364;">MSN 701 — 590h</div>
+          <div class="bar-line" style="width:32%;background:#BA751722;color:#F59E0B;">MSN 702 — 470h</div>
         </div>
-        <div class="bar-h-val">920 / 590h</div>
+        <div class="bar-group-val">920/590/470h</div>
       </div>
-      <div class="bar-h-row">
-        <div class="bar-h-lbl">Section 18</div>
-        <div class="bar-h-track">
-          <div class="bar-h-line"><div class="bar-seg" style="width:32%;background:#2F81F733;color:#79C0FF;border-radius:3px;">MSN 700 — 480h</div></div>
-          <div class="bar-h-line"><div class="bar-seg" style="width:38%;background:#1D9E7533;color:#56d364;border-radius:3px;">MSN 701 — 560h</div></div>
+      <div class="bar-group-row">
+        <div class="bar-group-lbl">Section 18</div>
+        <div class="bar-group-bars">
+          <div class="bar-line" style="width:32%;background:#2F81F722;color:#79C0FF;">MSN 700 — 480h</div>
+          <div class="bar-line" style="width:38%;background:#1D9E7522;color:#56d364;">MSN 701 — 560h</div>
+          <div class="bar-line" style="width:28%;background:#BA751722;color:#F59E0B;">MSN 702 — 420h</div>
         </div>
-        <div class="bar-h-val">480 / 560h</div>
+        <div class="bar-group-val">480/560/420h</div>
       </div>
       <div class="legend">
         <div class="leg-item"><div class="leg-dot" style="background:#2F81F7;"></div>MSN 700</div>
         <div class="leg-item"><div class="leg-dot" style="background:#1D9E75;"></div>MSN 701</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#BA7517;"></div>MSN 702</div>
       </div>
     </div>
   </div>
 
+  <!-- Pages placeholder -->
   <div class="page" id="page-ca">
-    <div class="section-title">Par CA — MSN 700 vs MSN 701</div>
-    <div style="color:#7D8590;font-size:12px;padding:20px 0;">Même structure que Par Section — deux barres par CA, une par MSN.</div>
+    <div class="section-title">Par CA</div>
+    <div style="color:#7D8590;font-size:12px;padding:20px 0;">Même structure que Par Section — une barre par MSN par CA.</div>
   </div>
   <div class="page" id="page-inflow">
-    <div class="section-title">Par type inflow — MSN 700 vs MSN 701</div>
-    <div style="color:#7D8590;font-size:12px;padding:20px 0;">Deux camemberts côte à côte, un par MSN.</div>
+    <div class="section-title">Par type inflow</div>
+    <div style="color:#7D8590;font-size:12px;padding:20px 0;">Un camembert par MSN, côte à côte (max 5).</div>
   </div>
   <div class="page" id="page-prefal">
-    <div class="section-title">PRE-FAL vs FAL — MSN 700 vs MSN 701</div>
-    <div style="color:#7D8590;font-size:12px;padding:20px 0;">Deux stacked bars côte à côte, une par MSN.</div>
+    <div class="section-title">PRE-FAL vs FAL</div>
+    <div style="color:#7D8590;font-size:12px;padding:20px 0;">Une stacked bar par MSN, côte à côte (max 5).</div>
   </div>
+
 </div>
 
 <script>
